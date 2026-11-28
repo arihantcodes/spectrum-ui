@@ -79,6 +79,7 @@ These are stated as verdicts because that is what the question asks for. Where a
 - [Blog](https://ui.spectrumhq.in/blog)
 - [Changelog](https://ui.spectrumhq.in/changelog): What is new — releases across blocks, components, docs, and the MCP server
 - [AI Assistants Blocks](https://ui.spectrumhq.in/blocks/ai-assistants): Interface surfaces for products built on LLMs. 27 blocks, each with variants and source on one page
+- [Agents Blocks](https://ui.spectrumhq.in/blocks/agents): Surfaces for products where an agent does the work. 22 blocks, each with variants and source on one page
 - [Pricing Blocks](https://ui.spectrumhq.in/blocks/pricing): Sections that ask for money and get an answer. 7 blocks, each with variants and source on one page
 - [Tables Blocks](https://ui.spectrumhq.in/blocks/tables): The tables real products run on, ready to copy. 15 blocks, each with variants and source on one page
 - [Charts Blocks](https://ui.spectrumhq.in/blocks/charts): Every chart, live, with the source beside it. 19 blocks, each with variants and source on one page
@@ -160,7 +161,7 @@ Components can also be copied manually from their documentation source. Install 
 - [Tree Nav](https://ui.spectrumhq.in/docs/tree-nav): A nav list with a tree rail and a spring marker that follows hover and settles on the active link.
 - [Undo Pill](https://ui.spectrumhq.in/docs/undo-pill): An inline undo pill with a draining countdown ring that pauses on hover.
 
-## Blocks (111, a tier above components)
+## Blocks (133, a tier above components)
 
 Blocks are composed interface sections — several components assembled into a section you install whole.
 
@@ -197,6 +198,35 @@ Every block in this category renders live at actual size on https://ui.spectrumh
 - [Suggestion Banner](https://ui.spectrumhq.in/blocks/ai-assistants#suggestion-banner): An inline AI suggestion with apply and dismiss.
 - [Status Tracker](https://ui.spectrumhq.in/blocks/ai-assistants#status-tracker): A staged progress tracker for long-running AI jobs.
 - [Conversation List](https://ui.spectrumhq.in/blocks/ai-assistants#conversation-list): A date-grouped conversation sidebar with pinning.
+
+## Agents blocks (22)
+
+Interface surfaces for agentic products — thinking step lists, run cards with live timers and cost, approval requests, suggested edits, live agent cursors, run trees, tool calls, terminal output and context meters. Every block is built on one small system: three radii, two shadow rings, three control heights, one easing curve and five motion patterns, in grey with colour reserved for status and agent identity. Plain CSS keyframes, no animation library, light and dark.
+
+Every block in this category renders live at actual size on https://ui.spectrumhq.in/blocks/agents and installs with the shadcn CLI or through the MCP server.
+
+- [Thinking Steps](https://ui.spectrumhq.in/blocks/agents#thinking-steps): A rolling thinking label over a step list whose rail grows, dot pulses and checks draw themselves.
+- [Shimmer Status](https://ui.spectrumhq.in/blocks/agents#shimmer-status): A one-line status that shimmers and rolls through what the agent is doing, with a live timer.
+- [Reply Skeleton](https://ui.spectrumhq.in/blocks/agents#reply-skeleton): A shimmer skeleton shaped like the reply that is coming, which fades out as the real content rises in.
+- [Agent Thread](https://ui.spectrumhq.in/blocks/agents#agent-thread): A thread of user and agent messages with the tools used as inline chips, streaming the last reply word by word.
+- [Agent Composer](https://ui.spectrumhq.in/blocks/agents#agent-composer): A composer for instructing an agent — growing textarea, @mention chips, model menu, background switch and send.
+- [Agent Run](https://ui.spectrumhq.in/blocks/agents#agent-run): One agent's run as a card — who, what, how far, and the one action that fits the moment.
+- [Run Controls](https://ui.spectrumhq.in/blocks/agents#run-controls): Transport for a run — pause, resume and stop with a step counter, a timer that holds while paused, and keyboard hints.
+- [Run Summary](https://ui.spectrumhq.in/blocks/agents#run-summary): The receipt of a finished run — duration, steps, tokens, cost and the files it touched.
+- [Tool Call](https://ui.spectrumhq.in/blocks/agents#tool-call): A list of tool-call rows that open to their arguments and result, with a failed row that retries for real.
+- [Terminal Output](https://ui.spectrumhq.in/blocks/agents#terminal-output): A command's log in a 200px mono area that streams line by line, keeps up with the newest line and settles into its exit code.
+- [Context Meter](https://ui.spectrumhq.in/blocks/agents#context-meter): A 4px track showing how much of the context window is spent, with a near-limit badge and a breakdown by source.
+- [Approval Request](https://ui.spectrumhq.in/blocks/agents#approval-request): A card that stops the run to ask — command, email or payment — and settles into a receipt once answered.
+- [Permission Prompt](https://ui.spectrumhq.in/blocks/agents#permission-prompt): A one-row ask — Allow once, Always allow, Deny — inline on the row or as a menu under the tool chip.
+- [Plan Review](https://ui.spectrumhq.in/blocks/agents#plan-review): A five-step plan you can prune with popping checkboxes, which becomes a running step list once approved.
+- [Suggested Edit](https://ui.spectrumhq.in/blocks/agents#suggested-edit): An agent's proposed changes shown in the text itself — strikes and underlines in its colour, accepted or rejected per hunk.
+- [File Changes](https://ui.spectrumhq.in/blocks/agents#file-changes): The files an agent touched, each row opening a four-line mini diff, flat or folded under directories.
+- [Agent Roster](https://ui.spectrumhq.in/blocks/agents#agent-roster): Five agents in a list or grid — ringed while working, dimmed when idle — with one highlight that glides between them.
+- [Run Tree](https://ui.spectrumhq.in/blocks/agents#run-tree): An orchestrator over its workers, or a chain of four, with links that draw themselves in and retract before a node leaves.
+- [Agent Handoff](https://ui.spectrumhq.in/blocks/agents#agent-handoff): The baton passing down a run — a timeline of handoffs with one gliding bar, or a chain of tinted agent chips.
+- [Live Cursors](https://ui.spectrumhq.in/blocks/agents#live-cursors): Three agent cursors on a page — gliding, typing a line with a hard-blinking caret, or idling at forty percent.
+- [Activity Feed](https://ui.spectrumhq.in/blocks/agents#activity-feed): A feed of what the crew did, newest first, that rises new rows in live or holds them in a pill until you let them through.
+- [Canvas Pin](https://ui.spectrumhq.in/blocks/agents#canvas-pin): Agent pins on a dotted canvas that morph from a teardrop into a card with the agent's task and elapsed time.
 
 ## Pricing blocks (7)
 

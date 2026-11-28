@@ -550,7 +550,7 @@ An inline undo pill with a draining countdown ring that pauses on hover.
 - Documentation: https://ui.spectrumhq.in/docs/undo-pill
 - Verified install command: `npx shadcn@latest add @spectrumui/undo-pill`
 
-## Block reference (111)
+## Block reference (133)
 
 Composed interface sections, a tier above components. All are presentational — data in, callbacks out — so they drop into an existing app without a data layer.
 
@@ -1045,6 +1045,408 @@ What makes it hard to build well:
 - The pin is hover-revealed on pointer devices but always present on touch
 - Date grouping happens in data, not in the component's opinion of time
 - Active and pinned are independent states
+
+## Agents blocks (22) — reference
+
+Interface surfaces for agentic products — thinking step lists, run cards with live timers and cost, approval requests, suggested edits, live agent cursors, run trees, tool calls, terminal output and context meters. Every block is built on one small system: three radii, two shadow rings, three control heights, one easing curve and five motion patterns, in grey with colour reserved for status and agent identity. Plain CSS keyframes, no animation library, light and dark.
+
+Every block in this category renders live at actual size on https://ui.spectrumhq.in/blocks/agents and installs with the shadcn CLI or through the MCP server.
+
+### Thinking Steps
+
+- URL: https://ui.spectrumhq.in/blocks/agents#thinking-steps
+- Category: agents / Thinking
+- Install: npx shadcn@latest add @spectrumui/thinking-steps
+- Variants: Live, Done, Compact
+- Dependencies: none
+- Added: 2026-11-27
+
+The signature thinking surface. While the agent works the header shimmers through what it is doing and a timer counts in tabular figures; below it each step rises in, the rail between steps grows from the top, the active dot becomes a pulsing rounded square and every finished step gets a check that pops and draws its own stroke. The header collapses the list through grid rows, so nothing jumps.
+
+When to use it: Render under a message or in a run panel while an agent reasons through a task. Steps are a prop with status done | active | pending | failed; the Live variant advances them on a timer for demos only — in a product, drive status from your events. Does not stream text.
+
+What makes it hard to build well:
+- The check has to pop on a spring and then draw its path 180ms later — one animation on the glyph, one on the stroke, each with fill-mode both
+- The rail grows from its top with scaleY, delayed per step, so the list reads as the agent laying track rather than a column appearing
+- A timer that ticks every 100ms needs tabular-nums or the whole header wobbles; and it has to freeze on stop and restart from zero on replay
+
+### Shimmer Status
+
+- URL: https://ui.spectrumhq.in/blocks/agents#shimmer-status
+- Category: agents / Thinking
+- Install: npx shadcn@latest add @spectrumui/shimmer-status
+- Variants: Label, Detail, Inline
+- Dependencies: none
+- Added: 2026-11-27
+
+The smallest honest answer to whether anything is happening. The pixel mark twinkles, the label shimmers and rolls through the agent's real activity — thinking, reading a file, running tests, writing a fix — and a timer counts in tabular figures on the right. Labels swap in place through a short crossfade, so the row never changes height. Detail adds a mono line for the file or tool in hand; Inline shrinks it to a 24px chip for a message row.
+
+When to use it: Use while a reply is pending and there is no step list to show; under 1s show nothing. labels and details are parallel arrays the line rolls through on intervalMs; in a product, push the current activity in rather than looping. Stop freezes the timer and fires onStop; Replay restarts. It does not stream text or show progress.
+
+What makes it hard to build well:
+- The crossfade is two layers in one grid cell: the outgoing label fades to opacity 0 and stays there until the next swap replaces it, so no timer is needed and the row's height is fixed
+- The shimmer is a ::after clipped to the glyphs, which means the text must be in the DOM twice — once to read, once to sweep — and both must truncate the same way
+- Under reduced motion the outgoing layer is not rendered at all, so the label still changes but nothing moves
+
+### Reply Skeleton
+
+- URL: https://ui.spectrumhq.in/blocks/agents#reply-skeleton
+- Category: agents / Conversation
+- Install: npx shadcn@latest add @spectrumui/reply-skeleton
+- Variants: Message, Sources, Table
+- Dependencies: none
+- Added: 2026-11-27
+
+For replies whose layout is known before their words are. Sheen blocks stand in for the message lines, the three source cards or the table rows, and when the reply lands they fade while the content rises in with a short stagger. Skeleton and content share one grid cell, so the card is as tall as the taller of the two and nothing below it moves. Under reduced motion the swap still happens, without the animation.
+
+When to use it: Use when a reply's shape is known in advance — a message, a message with citations, a table. text, sources, columns and rows are the content that lands; delayMs is how long the demo waits. In a product, swap the demo timer for your own ready flag by controlling when the content is passed in. Do not use it for a reply pending with no known layout; use Shimmer Status for that.
+
+What makes it hard to build well:
+- Both layers are mounted and stacked in one grid cell; the skeleton hides with opacity and a delayed visibility change, so the card never measures or guesses a height
+- The rise is scoped to the ready state, which means Replay can put the skeleton back and the content will rise again without a remount
+- A sources card's title is clamped to two lines at a fixed height, so a short title and a long one leave the skeleton and the content the same size
+
+### Agent Thread
+
+- URL: https://ui.spectrumhq.in/blocks/agents#agent-thread
+- Category: agents / Conversation
+- Install: npx shadcn@latest add @spectrumui/agent-thread
+- Variants: Thread, Streaming
+- Dependencies: none
+- Added: 2026-11-27
+
+A conversation with an agent, without card chrome: your message in a quiet block, the agent's answer under its pixel mark, and the tools it called as chips between the paragraphs so the reader sees what happened where it happened. Messages rise in with a short stagger. Streaming plays the last reply in word by word behind a caret that rests at the end of each sentence, while a status row says Writing… until it can say how long it took — the two swap in place, so nothing moves.
+
+When to use it: Use for the body of an agent chat. Messages are a prop with role user | agent and parts of type text or tools; agents resolve by id from the kit's AGENTS. The Streaming variant types the last message for demos — in a product, append words from your stream and keep the caret while it is open. It has no input; pair it with agent-composer.
+
+What makes it hard to build well:
+- Words arrive on a timeout chain rather than a fixed interval, so the caret can pause and blink at the end of a sentence and then run again — data-typing on the message is what stops the blink
+- The running tool chip has to finish before the reply starts, and the replay has to rewind both, so the sequence reads as tool → answer every time
+- Done in 3.1s is the real elapsed figure from mount, frozen when the last word lands, and it replaces the shimmer in a row of the same height
+
+### Agent Composer
+
+- URL: https://ui.spectrumhq.in/blocks/agents#agent-composer
+- Category: agents / Conversation
+- Install: npx shadcn@latest add @spectrumui/agent-composer
+- Variants: Default, Compact
+- Dependencies: none
+- Added: 2026-11-27
+
+Where you tell an agent what to do. The textarea grows with the message and never shows a ring; the card's own edge firms up instead. Typing @ opens a picker of the crew and each pick becomes a tinted chip above the text, removable with an x that leaves on the exit curve. Below sit the controls that shape the run — attach, a model menu with a gliding highlight, a Run in background switch whose knob glides, and a primary send that stays faded until there is something to send. Enter sends and a quiet receipt counts up under the card for two seconds; Compact folds everything into one 32px row.
+
+When to use it: Use as the input at the bottom of an agent thread or in a command bar. onSend receives { text, mentions, modelId, background }; mentions are agent ids from the kit's AGENTS. The block does not send anything itself and does not hold a conversation — pair it with agent-thread. Models and initial mentions are props.
+
+What makes it hard to build well:
+- The @ picker has to read the word behind the caret, not the whole field, so a mention mid-sentence works and an email address does not open it
+- Menus open upward because a composer sits at the foot of a thread — and both the model menu and the picker close on outside click, Escape and a pick, with focus handed back to where it came from
+- The receipt lives in a fixed 24px slot under the card, so sending never shifts the layout, and each send restarts its own elapsed figure
+
+### Agent Run
+
+- URL: https://ui.spectrumhq.in/blocks/agents#agent-run
+- Category: agents / Runs
+- Install: npx shadcn@latest add @spectrumui/agent-run
+- Variants: Running, Needs you, Done, Failed
+- Dependencies: none
+- Added: 2026-11-27
+
+The card a run lives in. The header names the agent and the task and pins its status on the right; four steps below show how far it got, with the active dot pulsing in the agent's colour and finished steps keeping their durations. When the agent needs permission the third row becomes the ask — the command in mono with Approve and Deny inline — and resolves in place. The footer keeps elapsed, tokens and cost in grey tabular figures next to Stop, Open run or Retry. Every state renders the same rows at the same height, so switching between them moves nothing.
+
+When to use it: Use as the unit of a runs list or the header of a run page. Steps are a prop with label, detail, durationMs, an optional ask (a command that needs approval) and failReason. The variant sets the initial status; Approve, Deny, Stop and Retry move the machine and fire onApprove, onDeny, onStop, onRetry; Open run fires onOpen. The demo advances steps on a timer — in a product, drive status from your run events. It does not render logs or diffs.
+
+What makes it hard to build well:
+- Four states, one silhouette: the ask row's buttons sit inside the label line with a 2px negative margin so a waiting run is exactly as tall as a running one
+- The step list is built on the kit's step classes rather than Steps, because a row that holds two buttons needs more than a label and a detail string
+- A failed step and a denied ask look alike but mean different things, so the detail line carries the cause — the compiler error in danger, the denial in grey
+
+### Run Controls
+
+- URL: https://ui.spectrumhq.in/blocks/agents#run-controls
+- Category: agents / Runs
+- Install: npx shadcn@latest add @spectrumui/run-controls
+- Variants: Bar, Floating
+- Dependencies: none
+- Added: 2026-11-27
+
+The bar that lets a person steer a run. One toggle pauses and resumes, its icon swapping and aria-pressed following; Stop sits in danger. The step counter and timer are in tabular figures, and the timer ticks only while running — it holds through a pause and picks up where it left off. Space and Escape work whenever focus is inside the bar. Stop or the last step swaps the content in place for a one-line receipt and Restart. Floating is the same machine as a pill on the popover shadow, icon-only.
+
+When to use it: Use above a thread or run log while an agent works. step, totalSteps and elapsedMs seed the display; the demo advances steps on stepMs — in a product, drive step from your events. onPause, onResume, onStop and onRestart fire on each transition. It does not show what the agent is doing; pair it with Thinking Steps or Shimmer Status.
+
+What makes it hard to build well:
+- A pausable timer has to bank its value on every pause and resume from there, not restart; the block does this with one base value and the kit's useElapsed
+- Space on the pause button would toggle twice — once from the key handler, once from the native click — so the handler claims Space only for the bar and that button, and leaves Stop its own
+- The receipt replaces the live content inside the same 44px bar, after the live row leaves, so a thread with this bar pinned over it never shifts
+
+### Run Summary
+
+- URL: https://ui.spectrumhq.in/blocks/agents#run-summary
+- Category: agents / Runs
+- Install: npx shadcn@latest add @spectrumui/run-summary
+- Variants: Card, Row
+- Dependencies: none
+- Added: 2026-11-27
+
+What a run leaves behind. Four figures in tabular numerals — duration, steps, tokens in and out, cost — rise in with a 40ms stagger, then the files the run changed with their line counts kept grey. View diff and Rerun sit in the footer. Row folds the same figures onto one 40px line with the files underneath a chevron, collapsing through grid rows so nothing jumps.
+
+When to use it: Use after a run ends, under the thread or in a runs list. durationMs, steps, tokensIn, tokensOut, cost and files are props; the block formats them. onViewDiff and onRerun are the two actions. It does not show the diff itself or a failed state — pair it with Agent Run for those.
+
+What makes it hard to build well:
+- Line counts stay grey: a receipt is not a diff, and +4 −1 in green and red would pull the eye to the least important number on the card
+- Each figure appears exactly once — no progress bar, no repeated duration in the title — so the four-column grid is the whole story
+- Rerun re-keys the stat grid so the stagger plays again without remounting the card
+
+### Tool Call
+
+- URL: https://ui.spectrumhq.in/blocks/agents#tool-call
+- Category: agents / Tools
+- Install: npx shadcn@latest add @spectrumui/tool-call
+- Variants: Collapsed, Expanded, Errored
+- Dependencies: none
+- Added: 2026-11-27
+
+The tools an agent called, one row each: the name in mono, the first argument as a hint, a status badge and how long it took in tabular figures. A row opens through grid rows to show every argument as key/value lines and what came back in a quiet block. Errored shows the third call failed, its error in the danger wash, and a Retry that really runs — the glyph becomes a spinner, the timer ticks, and the badge swaps in place when it lands.
+
+When to use it: Use under an agent message or in a run panel to show what the agent executed. Calls are a prop with tool, args, status running | done | failed, durationMs, result and error; onRetry receives the call id. The demo retry resolves on a timer — in a product, drive status from your tool runner. Does not stream output; use terminal-output for a live log.
+
+What makes it hard to build well:
+- Each row owns its own status and elapsed timer, so retrying one call does not tick every row or re-render the list
+- The badge, the glyph and the duration all change on retry and none of them may change size — the badge swaps inside a one-cell grid and the duration keeps a minimum width
+- The result block's radius is the card radius minus the inset, and the error wash is the only colour outside the badge
+
+### Terminal Output
+
+- URL: https://ui.spectrumhq.in/blocks/agents#terminal-output
+- Category: agents / Tools
+- Install: npx shadcn@latest add @spectrumui/terminal-output
+- Variants: Streaming, Exited
+- Dependencies: none
+- Added: 2026-11-27
+
+What a command printed, as the agent saw it. The header holds the command in mono, a badge that pulses while it runs and settles into exit 0 or exit 1, a copy button that swaps to a check, and a Rerun that plays the log again. The body is a fixed-height log where each line rises in, the view scrolls to keep the newest line visible, the bottom fades while output is still arriving, and the only colour is the pass or fail glyph at the start of a test line.
+
+When to use it: Use when an agent runs a shell command and the reader should see its output — tests, builds, installs. Lines are a prop with text and an optional mark pass | fail; exitCode sets the final badge. The Streaming variant appends lines on a timer for demos — in a product, append from your process stream and set exitCode when it closes. Not an interactive terminal.
+
+What makes it hard to build well:
+- Auto-scroll runs after every appended line, in an effect keyed on the count, so the newest line is in view without fighting a reader who scrolled up after it finished
+- The bottom mask is applied only while the command is running — a finished log must be readable to its last line
+- Pass and fail marks are text glyphs in the success and danger colours, not icons, so the log copies as plain text and the body stays grey everywhere else
+
+### Context Meter
+
+- URL: https://ui.spectrumhq.in/blocks/agents#context-meter
+- Category: agents / Tools
+- Install: npx shadcn@latest add @spectrumui/context-meter
+- Variants: Meter, Breakdown
+- Dependencies: none
+- Added: 2026-11-27
+
+How much of the context window is spent. One 4px track with the figure in tabular digits, a line that says when the agent will compact and how much is free, and a Near limit badge that appears only above 85%. Breakdown splits the same track into system, tools, messages and files in four opacities of one ink, with a legend of tokens and percentages. The buttons are the demo: add tokens to watch the fill glide and the badge arrive, compact to watch it fall and the second line swap in place to say what was freed.
+
+When to use it: Use in a run header, a sidebar or a settings panel to show context usage for a session. usage is tokens by source (system, tools, messages, files); limit and compactAt are numbers; onCompact fires when the user asks to compact. It shows one indicator only — do not pair it with a progress bar or a percentage ring. It does not count tokens; feed it figures from your model's usage report.
+
+What makes it hard to build well:
+- The fill and every breakdown segment transition their width on the shared easing, so adding and compacting read as one movement rather than a redraw
+- The badge rises in when the ratio crosses 85% and has to leave through data-leaving when compacting drops it back, without a second state machine — the exit is scheduled in the click handler
+- Compacted · freed 41k replaces Compacts at 180k · 42% free inside a one-line grid cell, so the card never changes height
+
+### Approval Request
+
+- URL: https://ui.spectrumhq.in/blocks/agents#approval-request
+- Category: agents / Approvals
+- Install: npx shadcn@latest add @spectrumui/approval-request
+- Variants: Command, Email, Payment
+- Dependencies: none
+- Added: 2026-11-27
+
+The moment an agent stops and asks. One card previews exactly what will happen: the command and its directory, the email and its recipient, the charge and the card. Three answers on 32px controls — Deny, Always allow, Approve — with keyboard shortcuts, and once answered the question leaves on the exit curve and a one-line receipt rises in its place, so the reader can still see what they agreed to and how long they took.
+
+When to use it: Use when an agent needs a human decision before a side effect — shell commands, outbound messages, money. onDecide receives approved | always | denied. The card does not execute anything itself; wire the decision to your tool runner.
+
+What makes it hard to build well:
+- The ask has to leave before the receipt arrives — data-leaving, 280ms, then unmount — or the two states overlap and the card's height jumps
+- ⌘↵ and Esc are bound on the card, not the document, so two requests on one page cannot both answer to the same key
+- Always allow changes future behaviour, so its receipt says what will no longer ask rather than just Approved
+
+### Permission Prompt
+
+- URL: https://ui.spectrumhq.in/blocks/agents#permission-prompt
+- Category: agents / Approvals
+- Install: npx shadcn@latest add @spectrumui/permission-prompt
+- Variants: Inline, Popover
+- Dependencies: none
+- Added: 2026-11-27
+
+The small ask that pauses a run for one file. Inline keeps the three answers on a single 40px row and swaps the text in place once chosen, so a check or cross pops where the question was and nothing moves. Popover hangs the same answers off the tool chip as a menu: one highlight glides between rows on hover and arrow keys, number keys and Enter choose, Escape closes and hands focus back to the chip.
+
+When to use it: Use for low-stakes tool permissions an agent asks for many times — reading a file, running grep — where a full approval card would be too heavy. onDecide receives once | always | deny. Does not execute the tool or remember Always allow across sessions; persist that yourself.
+
+What makes it hard to build well:
+- The row is 40px before and after the answer, so the question leaves through data-leaving and the receipt rises into exactly the same height
+- The menu highlight is one absolutely positioned glide whose top transitions 220ms, not three hover washes, so hover and arrow keys read as the same motion
+- Roving focus with role=menu means only the active row is in the tab order, Tab and outside clicks close, and Escape returns focus to the chip that opened it
+
+### Plan Review
+
+- URL: https://ui.spectrumhq.in/blocks/agents#plan-review
+- Category: agents / Approvals
+- Install: npx shadcn@latest add @spectrumui/plan-review
+- Variants: Review, Approved
+- Dependencies: none
+- Added: 2026-11-27
+
+The plan an agent proposes before it starts. Every step is ticked; untick one and it is skipped, muted in place so the list never changes height. Edit turns the labels into flat inputs. Approve plan swaps the checkboxes for the kit's step nodes — done check, pulsing active dot, pending dot — advancing on a timer, with a footer that counts done steps against a running clock and offers Stop. There is no progress bar; the nodes are the progress.
+
+When to use it: Use before an agent starts a multi-step task when a person should confirm or trim the plan. onApprove receives the included step ids; the Approved state advances on a demo timer — in a product, drive step status from your run events. Does not reorder or add steps.
+
+What makes it hard to build well:
+- The checkbox is 16px with a check that pops on the spring and draws its stroke, and it must flip to a step node of the same size so rows do not shift on approval
+- Skipped steps stay in the list and keep their row height — muted, not removed — and the runner has to step over them when it counts done
+- Edit swaps the 20px label for a 20px flat input with a hairline bottom edge, so editing never pushes the detail line
+
+### Suggested Edit
+
+- URL: https://ui.spectrumhq.in/blocks/agents#suggested-edit
+- Category: agents / Edits
+- Install: npx shadcn@latest add @spectrumui/suggested-edit
+- Variants: Prose, Code
+- Dependencies: none
+- Added: 2026-11-27
+
+Changes where they would land, not in a separate diff. A deletion is muted and struck through in the agent's colour; an insertion sits on a 12% wash of that colour with an underline offset below the baseline, cloned across line wraps. Hovering a hunk reveals accept and reject; accepting lets the deletion leave and the insertion settle into plain text, rejecting does the reverse, and once every hunk is resolved the footer swaps in place to a tally with a Reset. Prose wraps a paragraph; Code numbers six mono lines and renumbers them as hunks resolve.
+
+When to use it: Use when an agent proposes wording or code changes a person should accept piecemeal. Pass pieces as plain strings and { id, del, ins } hunks in document order; onResolve fires per hunk with accepted | rejected. Does not apply changes to a file or compute diffs — give it the hunks.
+
+What makes it hard to build well:
+- Inline exits cannot translate, so a leaving span fades and blurs through the kit's ui-leave while box-decoration-break: clone keeps the wash intact across the wrap
+- Per-hunk controls float from a zero-size inline anchor so revealing them never reflows the paragraph, and they stay visible under a coarse pointer where there is no hover
+- Code line numbers count the lines that end up in the file — insertions unless rejected, deletions only once rejected — so the gutter stays honest while hunks settle
+
+### File Changes
+
+- URL: https://ui.spectrumhq.in/blocks/agents#file-changes
+- Category: agents / Edits
+- Install: npx shadcn@latest add @spectrumui/file-changes
+- Variants: List, Grouped
+- Dependencies: none
+- Added: 2026-11-27
+
+What changed, as a list you can open. Each row is the path in mono, a neutral status badge and the +/− counts in muted tabular figures; a click opens a four-line excerpt through grid rows, so the list grows without a jump. Grouped folds the same files under their directories, each header a 28px row with a count and a chevron that turns. Review flips to Reviewed with a pop and stays, so a reader can see the list was read.
+
+When to use it: Use after an agent edits a repo to summarise what it touched. Pass files with path, status (modified | added | deleted), added, removed and an optional four-line diff excerpt. Does not render full diffs or stage changes; onReview only reports the toggle.
+
+What makes it hard to build well:
+- Both the directory fold and the file diff collapse through grid-template-rows, nested, so opening a file inside a folding group never fights the outer transition
+- Insert and delete lines carry the soft status washes while the counts in the row stay grey — colour only where it means something
+- Grouping comes from the first path segment at render, so the same files prop drives both variants without a second data shape
+
+### Agent Roster
+
+- URL: https://ui.spectrumhq.in/blocks/agents#agent-roster
+- Category: agents / Multi-agent
+- Install: npx shadcn@latest add @spectrumui/agent-roster
+- Variants: List, Grid
+- Dependencies: none
+- Added: 2026-11-27
+
+Who is on the run and what each of them is doing. Every row carries the avatar with its spinning working ring or the idle fade, the name and role, the current task cut to one line, a status badge and a live timer in tabular figures for anyone still busy. Click or arrow through the rows and a single highlight glides to the chosen one; the grid variant lays the same five out as cards with the large pixel mark.
+
+When to use it: Use as the crew panel beside a multi-agent run. Pass agents as { id, status: working | needs-you | done | idle, task, elapsedMs } using ids from the kit's AGENTS; onSelect reports the chosen id. It shows state, it does not start or stop agents.
+
+What makes it hard to build well:
+- The highlight is one absolutely positioned block whose top transitions, not a background on each row, so it reads as one thing moving rather than two things swapping
+- Each working row owns its own elapsed hook, so timers tick independently and a finished agent's figure stays put while its neighbours keep counting
+- Rows are a roving-tabindex listbox: arrow keys move selection and focus together, and the grid variant steps by two vertically so Up and Down stay in column
+
+### Run Tree
+
+- URL: https://ui.spectrumhq.in/blocks/agents#run-tree
+- Category: agents / Multi-agent
+- Install: npx shadcn@latest add @spectrumui/run-tree
+- Variants: Fan-out, Pipeline
+- Dependencies: none
+- Added: 2026-11-27
+
+The shape of a run. Small cards for each agent — mark, name, task, badge — sit over an SVG of links drawn with round caps in the hairline tone. On mount each link draws in on a stagger and its node rises after it; the active node's mark twinkles. Add worker spawns a new node with a fresh link, its close button retracts the link first and then the node leaves, and the remaining layout glides to recentre. The stage holds one height per variant, so adding and removing never move the page.
+
+When to use it: Use to show how a multi-agent run is wired: Fan-out when one agent delegates to several, Pipeline when the work passes along a chain. nodes is an ordered list — the first is the root or chain head — with status running | done | needs-you | queued | failed; onAdd and onRemove report changes. It draws a shallow tree only, not nested subtrees or a DAG.
+
+What makes it hard to build well:
+- Each link is its own 1×1 SVG stretched over the gap it spans with a non-scaling stroke, so when the layout recentres the link box glides on the same curve as the node and the two never separate
+- Drawing and retracting are both dashoffset transitions on a pathLength=1 path, flipped by a data attribute, so a link that is still drawing can be told to retract without a keyframe restart
+- Node width is computed from the measured stage, not a container query, because the link coordinates and the card width have to come from the same number
+
+### Agent Handoff
+
+- URL: https://ui.spectrumhq.in/blocks/agents#agent-handoff
+- Category: agents / Multi-agent
+- Install: npx shadcn@latest add @spectrumui/agent-handoff
+- Variants: Timeline, Compact
+- Dependencies: none
+- Added: 2026-11-27
+
+Who handed what to whom. Timeline lists each handoff as a row: the two marks and an arrow, what was handed over, and the clock time on the right. One 2px bar on the left edge glides to the handoff in progress as the run advances every 2.2s; rows behind it fall to muted, rows ahead sit at placeholder tone. Compact folds the run into a chain of agent chips joined by small arrows, the one holding the baton tinted darker, with the current summary swapped in below. Both pause, and clicking a row or chip jumps the run there.
+
+When to use it: Use to narrate a run that passes between agents. handoffs is an ordered list of { from, to, summary, at } with kit agent ids; the block advances on a timer for the demo and onAdvance reports the index — in a product, set defaultIndex from your events and pass defaultPaused. It does not model branching; one baton, one line.
+
+What makes it hard to build well:
+- The bar is one element whose top transitions, so past, current and future are only colour changes on rows that never move or resize
+- The chip chain is derived from the handoffs — every from and to in order of first appearance — so the active chip is whoever is holding the baton, not an index into the handoffs
+- Timestamps are local-time constants formatted on both server and client, so the clock reads the same before and after hydration
+
+### Live Cursors
+
+- URL: https://ui.spectrumhq.in/blocks/agents#live-cursors
+- Category: agents / Multi-agent
+- Install: npx shadcn@latest add @spectrumui/live-cursors
+- Variants: Gliding, Typing, Idle
+- Dependencies: none
+- Added: 2026-11-27
+
+Three agents on one document. Each cursor is an arrow in its agent's colour with a name pill beside it, placed with a transform so the browser composites it. Gliding sends them to new spots every 1.6s on the long curve and pops the arrow on arrival; Typing parks one at a line where letters land one at a time, the pill reads typing…, the caret blinks in hard steps and holds still while text appears, and the cursor follows at 110ms linear; Idle dims them and leaves them be. Click the page and the first cursor comes to you, dipping on the press.
+
+When to use it: Use in a shared canvas or document surface to show where other agents are working. Positions are pixels inside the canvas; in a product, drive them from presence events and keep the transform transition. The Gliding and Typing variants move on their own timers for the demo. It does not render the document itself, only a placeholder page and the cursors.
+
+What makes it hard to build well:
+- The typing cursor follows the real width of the typed span through a ResizeObserver rather than a per-character guess, so it sits at the end of the word in any font the host loads
+- Arrival is read from transitionend on the cursor itself, filtered to the transform property and the element itself, so the pill's own transitions never trigger a stray pop
+- Each cursor's glide is delayed by its index in CSS, so three cursors sent at once arrive one after another instead of landing as a single clump
+
+### Activity Feed
+
+- URL: https://ui.spectrumhq.in/blocks/agents#activity-feed
+- Category: agents / Multi-agent
+- Install: npx shadcn@latest add @spectrumui/activity-feed
+- Variants: Live, Paused
+- Dependencies: none
+- Added: 2026-11-27
+
+Everything the crew did, newest first. Each row is the agent's mark, its name and what happened, and the clock time in tabular figures. Live, an event arrives at the top every 1.6s: the list opens a slot for it while it rises in, and once six are showing the oldest leaves on the exit curve before it unmounts. Pause holds arrivals in a small pill — 3 new events — and clicking it lets them in with a 40ms stagger. The bottom fades out instead of cutting off.
+
+When to use it: Use as the event log beside a multi-agent run. events are the seed rows (newest first) and pool is what the demo draws from; in a product, call nothing on a timer and instead push events through your own state, keeping the data-leaving exit. onEvent fires for every arrival, held or not. It is a flat feed, not a thread — no grouping, no replies.
+
+What makes it hard to build well:
+- A new row has to open its own space as it rises, so the slot animates its height alongside the rise and the rows below slide rather than jump
+- Held events are flushed as one batch: each gets its stagger index, the rows already showing get zero, and the overflow is handed to the leaving hook so the cap holds
+- Event clocks are real Date.now() values, so the time column renders empty until hydration and fills on the client, never a server–client mismatch
+
+### Canvas Pin
+
+- URL: https://ui.spectrumhq.in/blocks/agents#canvas-pin
+- Category: agents / Multi-agent
+- Install: npx shadcn@latest add @spectrumui/canvas-pin
+- Variants: Pins, Expanded
+- Dependencies: none
+- Added: 2026-11-27
+
+Where each agent is on a shared canvas. A pin is a 30px teardrop filled with the agent's colour at 12% and ringed in it, holding the pixel mark. Click it, or reach it with the keyboard, and width, height and radius morph together over 320ms into a 220px card with the agent's name, role, current task and a ticking timer. One pin is open at a time; clicking again or Escape folds it back, and pins near an edge open inward so the card never leaves the canvas.
+
+When to use it: Use on a spatial surface — a canvas, board or map — to show which agents are working where. Pass pins with agentId, x, y, task, sinceMs and an edge hint; onOpen reports the open agent id or null. Does not handle dragging or real-time cursor movement; see live-cursors for that.
+
+What makes it hard to build well:
+- Width, height and border-radius transition on one curve from the teardrop to the card radius, and the content fades in after the morph so text never shows mid-shape
+- Focus opens a pin but a pointer press also focuses, so a pointerdown flag keeps the click from closing what the focus just opened
+- Pins near the right or bottom edge translate the card back by its own size when open, and a container query scales the positions so three pins still fit a narrow column
 
 ## Pricing blocks (7) — reference
 
