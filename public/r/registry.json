@@ -6887,6 +6887,585 @@
         "downtime",
         "incident"
       ]
+    },
+    {
+      "name": "thinking-steps",
+      "type": "registry:block",
+      "title": "Thinking Steps",
+      "description": "A rolling thinking label over a step list whose rail grows, dot pulses and checks draw themselves.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/thinking-steps.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/thinking-steps.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agent",
+        "thinking",
+        "reasoning",
+        "steps",
+        "timeline",
+        "ai"
+      ]
+    },
+    {
+      "name": "shimmer-status",
+      "type": "registry:block",
+      "title": "Shimmer Status",
+      "description": "A rolling shimmer label with a twinkling pixel mark and elapsed timer, as a row, a row with detail, or an inline chip.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/shimmer-status.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/shimmer-status.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "thinking",
+        "status",
+        "shimmer",
+        "loading"
+      ]
+    },
+    {
+      "name": "reply-skeleton",
+      "type": "registry:block",
+      "title": "Reply Skeleton",
+      "description": "A loading skeleton for a message, sources or table reply that resolves into real content without a height jump.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/reply-skeleton.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/reply-skeleton.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "conversation",
+        "skeleton",
+        "loading",
+        "shimmer"
+      ]
+    },
+    {
+      "name": "agent-thread",
+      "type": "registry:block",
+      "title": "Agent Thread",
+      "description": "A thread of user and agent messages with inline tool chips, a word-by-word streaming reply and a status row that reports the time taken.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/agent-thread.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-thread.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "chat",
+        "thread",
+        "streaming",
+        "messages",
+        "tools"
+      ]
+    },
+    {
+      "name": "agent-composer",
+      "type": "registry:block",
+      "title": "Agent Composer",
+      "description": "A composer for instructing an agent with @mention chips, a model menu, a background switch and a send button that knows when it has something to send.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/agent-composer.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-composer.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "composer",
+        "chat",
+        "textarea",
+        "mentions",
+        "menu"
+      ]
+    },
+    {
+      "name": "agent-run",
+      "type": "registry:block",
+      "title": "Agent Run",
+      "description": "A run card with status badge, four-step progress, inline approval, and a footer receipt of elapsed, tokens and cost.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/agent-run.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-run.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "run",
+        "status",
+        "steps",
+        "approval",
+        "receipt"
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:block",
+      "title": "Run Controls",
+      "description": "A pause/resume/stop bar with step counter, pausable timer, Space and Esc shortcuts, and a floating pill variant.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/run-controls.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/run-controls.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "run",
+        "controls",
+        "pause",
+        "stop",
+        "keyboard"
+      ]
+    },
+    {
+      "name": "run-summary",
+      "type": "registry:block",
+      "title": "Run Summary",
+      "description": "A finished-run receipt with a four-stat grid, changed files with line counts, and View diff and Rerun actions.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/run-summary.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/run-summary.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "run",
+        "summary",
+        "stats",
+        "receipt"
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:block",
+      "title": "Tool Call",
+      "description": "Collapsible tool-call rows with mono names, argument summaries, status badges and durations, including a failed call that retries with a live timer.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/tool-call.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/tool-call.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "tools",
+        "collapse",
+        "status",
+        "retry"
+      ]
+    },
+    {
+      "name": "terminal-output",
+      "type": "registry:block",
+      "title": "Terminal Output",
+      "description": "A streaming command log with a pulsing running badge that settles into its exit code, auto-scroll, a copy button and pass/fail glyphs.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/terminal-output.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/terminal-output.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "terminal",
+        "log",
+        "streaming",
+        "command",
+        "tests"
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:block",
+      "title": "Context Meter",
+      "description": "A context-window meter with a gliding fill, a near-limit badge and a stacked breakdown by source in four opacities of one ink.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/context-meter.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/context-meter.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "context",
+        "tokens",
+        "meter",
+        "usage"
+      ]
+    },
+    {
+      "name": "approval-request",
+      "type": "registry:block",
+      "title": "Approval Request",
+      "description": "A card that stops the run to ask — command, email or payment — and settles into a receipt once answered.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/approval-request.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/approval-request.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agent",
+        "approval",
+        "human in the loop",
+        "permission",
+        "confirm",
+        "ai"
+      ]
+    },
+    {
+      "name": "permission-prompt",
+      "type": "registry:block",
+      "title": "Permission Prompt",
+      "description": "A one-row file permission ask with inline answers or a gliding menu under the tool chip.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/permission-prompt.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/permission-prompt.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "approvals",
+        "permission",
+        "menu",
+        "inline"
+      ]
+    },
+    {
+      "name": "plan-review",
+      "type": "registry:block",
+      "title": "Plan Review",
+      "description": "A pruneable plan with popping checkboxes that becomes a running step list on approval.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/plan-review.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/plan-review.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "approvals",
+        "plan",
+        "checklist",
+        "steps"
+      ]
+    },
+    {
+      "name": "suggested-edit",
+      "type": "registry:block",
+      "title": "Suggested Edit",
+      "description": "Agent-coloured strikes and underlines in prose or code, accepted or rejected per hunk.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/suggested-edit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/suggested-edit.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "edits",
+        "diff",
+        "inline",
+        "review"
+      ]
+    },
+    {
+      "name": "file-changes",
+      "type": "registry:block",
+      "title": "File Changes",
+      "description": "Changed files with status badges and counts, each row opening a mini diff, flat or grouped by directory.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/file-changes.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/file-changes.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "edits",
+        "files",
+        "diff",
+        "collapse"
+      ]
+    },
+    {
+      "name": "agent-roster",
+      "type": "registry:block",
+      "title": "Agent Roster",
+      "description": "A list or grid of agents on a run with working rings, live timers and a gliding selection highlight.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/agent-roster.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-roster.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "roster",
+        "list",
+        "selection"
+      ]
+    },
+    {
+      "name": "run-tree",
+      "type": "registry:block",
+      "title": "Run Tree",
+      "description": "An SVG-linked tree of agents in a run — fan-out or pipeline — whose links draw in and retract.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/run-tree.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/run-tree.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "tree",
+        "orchestrator",
+        "svg"
+      ]
+    },
+    {
+      "name": "agent-handoff",
+      "type": "registry:block",
+      "title": "Agent Handoff",
+      "description": "A timeline or compact chip chain of handoffs between agents, with a gliding current marker.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/agent-handoff.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-handoff.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "handoff",
+        "timeline",
+        "chips"
+      ]
+    },
+    {
+      "name": "live-cursors",
+      "type": "registry:block",
+      "title": "Live Cursors",
+      "description": "Agent cursors with name pills that glide, type with a stepped caret, or idle on a placeholder page.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/live-cursors.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/live-cursors.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "cursors",
+        "presence",
+        "collaboration"
+      ]
+    },
+    {
+      "name": "activity-feed",
+      "type": "registry:block",
+      "title": "Activity Feed",
+      "description": "A live or paused feed of agent events with rising rows, a capped list and a held-events pill.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/activity-feed.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/activity-feed.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "feed",
+        "events",
+        "live"
+      ]
+    },
+    {
+      "name": "canvas-pin",
+      "type": "registry:block",
+      "title": "Canvas Pin",
+      "description": "Teardrop agent pins on a dotted canvas that morph into task cards with a timer.",
+      "files": [
+        {
+          "path": "components/spectrumui/blocks/agents/canvas-pin.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/canvas-pin.tsx"
+        },
+        {
+          "path": "components/spectrumui/blocks/agents/agent-kit.tsx",
+          "type": "registry:block",
+          "target": "components/spectrumui/blocks/agents/agent-kit.tsx"
+        }
+      ],
+      "category": "Agents",
+      "tags": [
+        "agents",
+        "multi-agent",
+        "canvas",
+        "pin",
+        "morph"
+      ]
     }
   ]
 }
