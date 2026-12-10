@@ -103,7 +103,7 @@ const RESTING_DESTINATIONS = [
  */
 const FALLBACK_DOCUMENTS: SearchDocument[] = [
   { id: 'page:/docs', title: 'Components', group: 'Pages', href: '/docs' },
-  { id: 'page:/blocks', title: 'Blocks', group: 'Pages', href: '/blocks' },
+  { id: 'page:/blocks', title: 'Blocks', group: 'Pages', href: '/blocks/ai-assistants' },
   { id: 'page:/blocks/charts', title: 'Charts', group: 'Pages', href: '/blocks/charts' },
   { id: 'page:/colors', title: 'Colors', group: 'Pages', href: '/colors' },
   { id: 'page:/blog', title: 'Blog', group: 'Pages', href: '/blog' },
